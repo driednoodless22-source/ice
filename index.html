@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Special One ❤️</title>
+    <!-- เชื่อมโยงไฟล์ CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <div id="main-content">
+            <!-- ส่วนแสดงรูปภาพ -->
+            <div class="photo-container">
+                <!-- *** เปลี่ยน 'our_photo.jpg' เป็นชื่อไฟล์รูปของคุณ *** -->
+                <img src="1.jpg" alt="รูปคู่ของเรา" class="profile-photo">
+            </div>
+
+            <h1>ถึงคนดีของเค้า... ❤️</h1>
+            <p>อยากบอกว่าขอบคุณที่อยู่ข้างกันเสมอมานะ<br>
+               ตั้งแต่วันแรกจนถึงวันนี้ รักมากขึ้นทุกวันเลย!</p>
+            <button class="btn-love" onclick="createHearts()">กดดูความรักของเค้าสิ</button>
+        </div>
+    </div>
+
+    <script>
+        // ฟังก์ชันสร้างหัวใจลอย (คงเดิม)
+        function createHearts() {
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+                    heart.innerHTML = '❤️';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.bottom = '-5vh';
+                    heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+                    
+                    document.body.appendChild(heart);
+
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 4000);
+                }, i * 100);
+            }
+        }
+    </script>
+    <!-- เพิ่มแท็ก Audio (ซ่อนไว้ไม่ให้เห็นตัวเครื่องเล่น) -->
+<audio id="loveSong" loop>
+    <!-- *** เปลี่ยน 'music.mp3' เป็นชื่อไฟล์เพลงของคุณ หรือใส่ URL เพลง *** -->
+    <source src="mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+</audio>
+
+<script>
+    function createHearts() {
+        // --- ส่วนที่เพิ่มใหม่: สั่งให้เพลงเล่นเมื่อกดปุ่ม ---
+        const song = document.getElementById('loveSong');
+        song.play().catch(error => {
+            console.log("Autoplay ถูกบล็อกโดย Browser: ", error);
+        });
+        // ------------------------------------------
+
+        // โค้ดสร้างหัวใจเดิม
+        for (let i = 0; i < 15; i++) {
+            setTimeout(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.bottom = '-5vh';
+                heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+                document.body.appendChild(heart);
+                setTimeout(() => { heart.remove(); }, 4000);
+            }, i * 100);
+        }
+    }
+</script>
+</body>
+</html>
